@@ -3,6 +3,9 @@ const BASE=process.env.PAYPAL_API || "https://api-m.sandbox.paypal.com";   //tes
 const clientId=()=>process.env.REACT_APP_PAYPAL_CLIENT_ID;
 const secret=()=>process.env.PAYPAL_CLIENT_SECRET;
 
+//PayPal sends the buyer here itself when its window has lost touch with the shop
+const SHOP=(process.env.SHOP_URL || "https://fashify-client.netlify.app").replace(/\/+$/,"");
+
 const isReady=()=>Boolean(clientId() && secret());
 
 const request=async(path,options={})=>{
@@ -45,6 +48,12 @@ const createPayment=(amount,orderId)=>call("POST","/v2/checkout/orders",{
         custom_id:orderId,
         amount:{currency_code:"USD",value:amount.toFixed(2)},
     }],
+    //set here and not under payment_source.paypal , because the card button uses the same payment
+    application_context:{
+        return_url:SHOP+"/paypal/return",
+        cancel_url:SHOP+"/cart",
+        user_action:"PAY_NOW",
+    },
 },"create-"+orderId);
 
 const capturePayment=async(paypalOrderId)=>{

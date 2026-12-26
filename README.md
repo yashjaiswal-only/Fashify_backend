@@ -69,6 +69,7 @@ Fill in `.env` before the last step:
 | `REACT_APP_PAYPAL_CLIENT_ID` | For PayPal | From developer.paypal.com, under Apps & Credentials |
 | `PAYPAL_CLIENT_SECRET` | For PayPal | The secret for the same app |
 | `PAYPAL_API` | No | Defaults to PayPal's test mode |
+| `SHOP_URL` | No | Where PayPal sends buyers back to. Defaults to the live shop |
 
 An empty database is filled with 21 demo products on the first start. Without the PayPal values, the shop offers only cash on delivery.
 
