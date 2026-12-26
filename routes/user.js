@@ -1,3 +1,4 @@
+const bcrypt=require("bcryptjs");
 const User = require("../models/User");
 const { verifyTokenAndAuthorization, verifyTokenAndAdmin } = require("./verifyToken");
 
@@ -5,18 +6,21 @@ const router=require("express").Router();
 
 //UPDATE
 router.put("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
-    if(req.body.password){
-        req.body.password=CryptoJS.AES.encrypt(req.body.password,process.env.PASS_SEC).toString();  //encrypt again 
-    }
     try{//after authentication
+        //copy only the fields a user may change , so nobody can make themselves admin
+        const changes={};
+        for(const field of ["username","email","name","address","ph","avatar"]){
+            if(req.body[field]!==undefined) changes[field]=req.body[field];
+        }
+        if(req.user.isAdmin && req.body.isAdmin!==undefined) changes.isAdmin=req.body.isAdmin;
+        if(req.body.password) changes.password=await bcrypt.hash(String(req.body.password),10);
         const updatedUser=await User.findByIdAndUpdate(
             req.params.userid,  //find user with this id
             {
-                $set:req.body,  //copy all body
+                $set:changes,
             },
             {new:true}  //but new value are same
-            );
-            // console.log(updatedUser);
+            ).select("-password");
             return res.status(200).json(updatedUser);
 
     }
@@ -28,7 +32,7 @@ router.put("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
 //DELETE
 router.delete("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
     try{
-        await User.findByIdAndDelete(req.params.id);
+        await User.findByIdAndDelete(req.params.userid);
         return res.status(200).json("User has been deleted...")
     }
     catch(err){
@@ -39,7 +43,7 @@ router.delete("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
 //GET user by id - only for admin
 router.get("/find/:userid",verifyTokenAndAdmin,async(req,res)=>{
     try{
-        const user=await User.findById(req.params.id);
+        const user=await User.findById(req.params.userid);
         // res.status(200).json(user);//fetch user and return it 
 
         const {password,...others}=user._doc;
@@ -57,8 +61,8 @@ router.get("/",verifyTokenAndAdmin,async(req,res)=>{
     try{
         const users=
         query?
-        await User.find().sort({_id:-1}).limit(8):  //returns latest 8 user
-        await User.find();      //get all users
+        await User.find().select("-password").sort({_id:-1}).limit(8):  //returns latest 8 user
+        await User.find().select("-password");      //get all users
         res.status(200).json(users);//fetch user and return it 
         return ;
     }

@@ -5,7 +5,7 @@ const router=require("express").Router();
 
 //CREATE 
 router.post("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
-    const newCart = new Cart (req.body);
+    const newCart = new Cart ({...req.body,userId:req.params.userid});
     // const hasCart=await Cart.findOne({userId:req.params.userid});
     // if(hasCart){//no need of this as we are checking existing cart at login function
     //     console.log(hasCart);
@@ -32,7 +32,7 @@ router.put("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
         const updatedCart = await Cart.findByIdAndUpdate(
             hasCart._id,  //vo id wala cart find karo 
             {
-                $set:req.body,  //jo body  me ho use update kardo
+                $set:{products:req.body.products,total:req.body.total},
             },
             {new:true}
         );
@@ -44,43 +44,6 @@ router.put("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
         res.status(500).json(err);
     }
 })
-
-//UPDATE PRODUCT IN A CART
-router.put("/:userid/:id",verifyTokenAndAuthorization,async(req,res)=>{
-    // console.log('request')
-    // console.log(req.body) 
-    //pura products array doge vohi update krega
-    try{
-        // let dataToBeUpdated={
-        //     quantity:4,
-        //     color:"red"
-        // };
-        let userData={stamp:`${req.params.id}`};
-        const cartObject=await Cart.find({'products.stamp':`${req.params.id}`});//cart object containing id product
-        // console.log('cart')
-        const abc=cartObject;
-        console.log(abc.products);
-        // const product=abcproducts.filter(p=>p.stamp===req.params.id);
-
-        // product.quantity=5;
-        // console.log(product)
-        // const updatedCart = await Cart.updateOne(
-        //     {'products.stamp':userData.stamp},
-        //     {
-        //         $set:{"products.$":dataToBeUpdated}
-        //         // $set:product
-        //     },
-        //     // {new:true}
-        // );
-        // console.log('updated cart')
-        // console.log(updatedCart)
-        res.status(200).json(cartObject);
-    }
-    catch(err){
-        res.status(500).json(err);
-    }
-})
-
 
 //DELETE -- delete product from cart whose id is equal to req.body.objectId
 // router.delete("/:userid",verifyTokenAndAuthorization,async(req,res)=>{

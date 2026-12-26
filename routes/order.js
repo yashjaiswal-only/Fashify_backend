@@ -5,7 +5,7 @@ const router=require("express").Router();
 
 //CREATE 
 router.post("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
-    const neworder = new Order (req.body);
+    const neworder = new Order ({...req.body,userId:req.params.userid,status:"pending"});
     try {
         const savedorder = await neworder.save();
         res.status(200).json(savedorder);

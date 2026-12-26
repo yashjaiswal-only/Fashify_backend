@@ -1,14 +1,15 @@
 const router=require("express").Router();
 const User =require("../models/User");
-const CryptoJS=require("crypto-js");
+const bcrypt=require("bcryptjs");
 const jwt=require("jsonwebtoken");
 
 //user nave available
 router.post("/find",async (req,res)=>{
     
     try{
-        const user=await User.findOne({username:req.body.username});//get user with given username
-        return res.status(200).json(user);  
+        //only say whether the name is taken , never send the user itself
+        const taken=await User.exists({username:String(req.body.username)});
+        return res.status(200).json(Boolean(taken));
 
     } catch(err){
         res.status(500).json("error occur"+err); 
@@ -19,6 +20,9 @@ router.post("/find",async (req,res)=>{
 
 //REGISTER
 router.post("/register",async (req,res)=>{
+    if(!req.body.username || !req.body.password){
+        return res.status(400).json("Username and password are required");
+    }
     const newUser = new User({
         username:req.body.username,
         email:req.body.email,
@@ -26,14 +30,15 @@ router.post("/register",async (req,res)=>{
         name:req.body.name?req.body.name:'User',
         ph:req.body.ph?req.body.ph:null,
         address:req.body.address?req.body.address:'INDIA',
-        password:CryptoJS.AES.encrypt(req.body.password,process.env.PASS_SEC).toString(),   //to encrypt the password using aes
+        password:await bcrypt.hash(String(req.body.password),10),   //one way hash , nobody can turn it back into the password
     });
     //created a user obj of given schema
     // console.log('in the register');
     try{
         const user=await newUser.save();   //saved it        
         //we can't generate auth token here
-        return res.status(200).json(user);
+        const {password,...others}=user._doc;
+        return res.status(200).json(others);
 
     } catch(err){
         res.status(500).json("error occur"+err); 
@@ -46,15 +51,12 @@ router.post("/register",async (req,res)=>{
 router.post("/login",async (req,res)=>{
 
     try{
-        const user=await User.findOne({username:req.body.username});//get user with given username
+        const user=await User.findOne({username:String(req.body.username)});//String() blocks query objects like {"$ne":null}
         if(!user){
             res.status(401).json("Wrong credentials")
             return ;
         }
-        const hashedPassword=CryptoJS.AES.decrypt(user.password,process.env.PASS_SEC);
-        const Originalpassword=hashedPassword.toString(CryptoJS.enc.Utf8);
-        //get the original password
-        if(Originalpassword!==req.body.password){//if password is incorrect
+        if(!await bcrypt.compare(String(req.body.password),user.password)){//if password is incorrect
             res.status(401).json("Wrong password")
             return ;
         }

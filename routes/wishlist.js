@@ -5,7 +5,7 @@ const router=require("express").Router();
 
 //create a wishlist
 router.post("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
-    const newWishlist = new Wishlist (req.body);
+    const newWishlist = new Wishlist ({...req.body,userId:req.params.userid});
     // const hasList=await Wishlist.findOne({userId:req.params.userid});
     // if(hasCart){
     //     console.log(hasCart);
@@ -39,20 +39,15 @@ router.put("/:userid",verifyTokenAndAuthorization,async(req,res)=>{
     
     //pura products array doge vohi update krega
     try{
-        console.log(req.body)
-        console.log('hasCart')
         const hasCart=await Wishlist.findOne({userId:req.params.userid});
-        console.log(hasCart);
         // id chahiye thi cart ki updaet krne ke liye
         const updatedCart = await Wishlist.findByIdAndUpdate(
             hasCart._id,  //vo id wala cart find karo 
             {
-                $set:req.body,  //jo body  me ho use update kardo
+                $set:{products:req.body.products},
             },
             {new:true}
         );
-        console.log('updated cart')
-        console.log(updatedCart)
         res.status(200).json(updatedCart);
     }
     catch(err){

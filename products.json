@@ -1,0 +1,23 @@
+[
+  {"img":"83.webp","title":"Blue Check Shirt","price":30,"categories":["men","tshirt"],"color":["blue","white"],"size":["S","M","L","XL"],"desc":"Long-sleeve cotton shirt in a small blue and white check."},
+  {"img":"85.webp","title":"Red Buffalo Plaid Shirt","price":35,"categories":["men","tshirt"],"color":["red","black"],"size":["S","M","L","XL"],"desc":"Warm flannel shirt in bold red and black plaid."},
+  {"img":"86.webp","title":"Hawaiian Print Shirt","price":20,"categories":["men","tshirt"],"color":["blue","white"],"size":["S","M","L","XL"],"desc":"Short-sleeve holiday shirt with a white floral print."},
+  {"img":"87.webp","title":"Green Tartan Shirt","price":28,"categories":["men","tshirt"],"color":["green","white"],"size":["S","M","L","XL"],"desc":"Easy everyday shirt in a soft green tartan."},
+  {"img":"92.webp","title":"White Court Sneakers","price":110,"categories":["men","women","shoe"],"color":["white","red"],"size":["7","8","9","10"],"desc":"Clean white sneakers with a red sole."},
+  {"img":"177.webp","title":"Floral Off-Shoulder Gown","price":130,"categories":["women","dress"],"color":["black"],"size":["XS","S","M","L"],"desc":"Floor-length gown with an off-shoulder neckline and floral print."},
+  {"img":"178.webp","title":"Red Strapless Maxi Dress","price":90,"categories":["women","dress"],"color":["red"],"size":["XS","S","M","L"],"desc":"Strapless evening dress with a pleated skirt."},
+  {"img":"179.webp","title":"Black Strapless Maxi Dress","price":80,"categories":["women","dress"],"color":["black"],"size":["XS","S","M","L"],"desc":"A classic black evening dress with a fitted bodice."},
+  {"img":"180.webp","title":"Polka Dot Party Dress","price":50,"categories":["women","dress"],"color":["white","black"],"size":["XS","S","M","L"],"desc":"Fifties-style dress with a full skirt and a bow at the waist."},
+  {"img":"181.webp","title":"Colour Block Knit Dress","price":120,"categories":["women","dress"],"color":["red"],"size":["XS","S","M","L"],"desc":"Long knitted dress with contrasting sleeves."},
+  {"img":"163.webp","title":"Leaf Print Maxi Dress","price":45,"categories":["women","dress"],"color":["black","white"],"size":["XS","S","M","L"],"desc":"Light summer maxi with cut-out shoulders and a leaf print."},
+  {"img":"164.webp","title":"Button-Through Midi Dress","price":35,"categories":["women","dress"],"color":["green"],"size":["XS","S","M","L"],"desc":"Sleeveless midi dress in sage, buttoned from top to hem."},
+  {"img":"165.webp","title":"Green Tiered Mini Dress","price":25,"categories":["women","dress"],"color":["green"],"size":["XS","S","M","L"],"desc":"Strapless mini dress with a tiered skirt and tie waist."},
+  {"img":"166.webp","title":"Tartan Bow Dress","price":40,"categories":["women","dress"],"color":["black","white"],"size":["XS","S","M","L"],"desc":"Sleeveless tartan dress with a black satin bow."},
+  {"img":"185.webp","title":"Black Pointed Heels","price":40,"categories":["women","shoe"],"color":["black"],"size":["6","7","8","9"],"desc":"Pointed court heels with a brown lining."},
+  {"img":"187.webp","title":"Gold Metallic Heels","price":50,"categories":["women","shoe"],"color":["yellow"],"size":["6","7","8","9"],"desc":"Metallic heels made for evenings out."},
+  {"img":"188.webp","title":"Black Patent Heels","price":30,"categories":["women","shoe"],"color":["black"],"size":["6","7","8","9"],"desc":"High-shine heels that go with everything."},
+  {"img":"189.webp","title":"Coral Heels","price":35,"categories":["women","shoe"],"color":["red"],"size":["6","7","8","9"],"desc":"Bright coral heels to lift a simple outfit."},
+  {"img":"jeans-1.jpg","title":"Classic Blue Jeans","price":55,"categories":["men","women","jeans"],"color":["blue"],"size":["S","M","L","XL"],"desc":"Straight-leg denim in three washes."},
+  {"img":"jeans-2.jpg","title":"Mid-Wash Denim","price":60,"categories":["men","women","jeans"],"color":["blue"],"size":["S","M","L","XL"],"desc":"Soft mid-wash jeans with a little stretch."},
+  {"img":"jeans-3.jpg","title":"Ripped Light Jeans","price":65,"categories":["women","jeans"],"color":["blue","white"],"size":["XS","S","M","L"],"desc":"Relaxed light-wash jeans, ripped at the knee."}
+]

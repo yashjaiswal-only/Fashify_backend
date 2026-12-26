@@ -12,7 +12,7 @@ start:"nodemon index.js"
 thereafter just use npm start
 
 mongodb atlas-yashjaiswalecommerce(same password)
-'mongodb+srv://yashjaiswalecommerce:yashjaiswalecommerce@ecommerce.iwsissk.mongodb.net/shop?retryWrites=true&w=majority'
+'<in .env, never in the repo>'
 can connect through vscode also
 
 we can save our hardcoded variables in .env file which can be access by dotenv
