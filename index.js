@@ -25,6 +25,11 @@ const ready=mongoose
 .catch((err)=>{console.log(err)});  //if promise return false
 
 app.use(express.json());  //in case we pass any json input
+//needs no database , so it answers before the wait below
+app.get('/api/config/paypal',(req,res)=>{
+    //empty when PayPal is not fully set up , then the shop offers only cash on delivery
+    res.send(paypal.isReady()?process.env.REACT_APP_PAYPAL_CLIENT_ID:"");
+}) 
 app.use("/api",(req,res,next)=>{ ready.then(()=>next()); });  //wait for the database before answering
 
 app.use("/api/auth",authRoute);
@@ -33,10 +38,6 @@ app.use("/api/products",productRoute);
 app.use("/api/carts",cartRoute);
 app.use("/api/wishlist",wishlistRoute);
 app.use("/api/orders",orderRoute);
-app.get('/api/config/paypal',(req,res)=>{
-    //empty when PayPal is not fully set up , then the shop offers only cash on delivery
-    res.send(paypal.isReady()?process.env.REACT_APP_PAYPAL_CLIENT_ID:"");
-}) 
 app.get('/',(req,res)=>{
     res.send('hii this is api');
 }) 
