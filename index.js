@@ -6,6 +6,7 @@ const cartRoute=require("./routes/cart")
 const orderRoute=require("./routes/order")
 const authRoute=require("./routes/auth")
 const wishlistRoute=require("./routes/wishlist")
+const {loadIfEmpty}=require("./seed");
 const cors= require("cors");
 const dotenv=require("dotenv");
 dotenv.config();//to use env variables - only in express
@@ -14,12 +15,16 @@ const app=express();
 app.use(cors());    //to call api in browser
 //  console.log(process.env.MONGO_URL);
 mongoose.set("strictQuery", true); //to eliminate a error
-mongoose
+const ready=mongoose
 .connect(process.env.MONGO_URL) // we can also use try catch
-.then(()=>console.log("db connection successfull")) //if promise return true
+.then(()=>{
+    console.log("db connection successfull"); //if promise return true
+    return loadIfEmpty();   //a new database gets the demo products
+})
 .catch((err)=>{console.log(err)});  //if promise return false
 
 app.use(express.json());  //in case we pass any json input
+app.use("/api",(req,res,next)=>{ ready.then(()=>next()); });  //wait for the database before answering
 
 app.use("/api/auth",authRoute);
 app.use("/api/users", userRoute);
