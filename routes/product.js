@@ -3,6 +3,9 @@ const { verifyTokenAndAuthorization, verifyTokenAndAdmin } = require("./verifyTo
 
 const router=require("express").Router();
 
+//Vercel keeps a copy near the visitor for a minute , and shows it while fetching a newer one
+const CACHE="public, max-age=0, s-maxage=60, stale-while-revalidate=86400";
+
 //CREATE 
 router.post("/",verifyTokenAndAdmin,async(req,res)=>{
     const newProduct = new Product (req.body);
@@ -49,6 +52,7 @@ router.delete("/:id",verifyTokenAndAdmin,async(req,res)=>{
 router.get("/find/:id",async(req,res)=>{
     try{
         const product=await Product.findById(req.params.id);
+        if(product) res.set("Cache-Control",CACHE);
         return res.status(200).json(product);
     }
     catch(err){
@@ -79,6 +83,7 @@ router.get("/",async(req,res)=>{
             //else give all products
         }
 
+        if(products.length) res.set("Cache-Control",CACHE);
         return res.status(200).json(products);//fetch user and return it 
     }
     catch(err){
