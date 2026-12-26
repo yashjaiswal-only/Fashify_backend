@@ -7,6 +7,7 @@ const orderRoute=require("./routes/order")
 const authRoute=require("./routes/auth")
 const wishlistRoute=require("./routes/wishlist")
 const {loadIfEmpty}=require("./seed");
+const paypal=require("./paypal");
 const cors= require("cors");
 const dotenv=require("dotenv");
 dotenv.config();//to use env variables - only in express
@@ -33,7 +34,8 @@ app.use("/api/carts",cartRoute);
 app.use("/api/wishlist",wishlistRoute);
 app.use("/api/orders",orderRoute);
 app.get('/api/config/paypal',(req,res)=>{
-    res.send(process.env.REACT_APP_PAYPAL_CLIENT_ID);
+    //empty when PayPal is not fully set up , then the shop offers only cash on delivery
+    res.send(paypal.isReady()?process.env.REACT_APP_PAYPAL_CLIENT_ID:"");
 }) 
 app.get('/',(req,res)=>{
     res.send('hii this is api');

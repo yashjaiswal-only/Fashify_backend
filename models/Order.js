@@ -22,6 +22,9 @@ const OrderSchema=new mongoose.Schema(
         address:{type:Object },
         placed_at:{type:String},
         paymentId:{type:String},
+        paymentMethod:{type:String,enum:["cash","paypal"]},
+        paymentStatus:{type:String,enum:["due","awaiting","processing","paid"]},  //awaiting = PayPal opened but not paid yet
+        paypalOrderId:{type:String},
         status:{type:String,default:"pending"},
         
     },
